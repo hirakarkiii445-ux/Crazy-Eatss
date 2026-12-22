@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crazy Eatss! 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins;background:#fff5f8;color:#713b54}
+:root{--pink:#f6c4d7;--dark:#a33d68}
+.announcement,footer{background:#914061;color:white;text-align:center;padding:15px}
+header{position:sticky;top:0;background:#fff8f8ed;z-index:5;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo,h1,h2,h3{font-family:'Playfair Display',serif;color:#963d64}
+.logo{font-size:23px}
+nav{display:flex;gap:15px}
+a{color:#82445e;text-decoration:none;font-size:12px}
+.cart-link,.btn,.add,.clear,.filters button{border:0;border-radius:25px;padding:10px 15px;background:#f5d4e1;color:#943e64;font-weight:bold;cursor:pointer}
+.hero{margin:22px auto;width:93%;border-radius:25px;overflow:hidden;background:#f6d6e2;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero-text{padding:35px}
+h1{font-size:clamp(38px,6vw,65px);margin:20px 0}
+h1 em{color:#d76b95}
+.hero p,.about p{font-size:13px;line-height:2;margin-bottom:20px}
+.hero img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.btn{display:inline-block;background:#b94e78;color:white}
+.marquee{text-align:center;padding:22px;font:italic 19px 'Playfair Display';color:#ae5278}
+.section,.about{text-align:center;padding:55px 6%}
+.label{color:#ce7195;letter-spacing:3px;font-size:11px}
+.section h2{font-size:36px;margin:10px}
+.subtitle{font-size:12px;margin-bottom:25px}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:25px}
+.filters button.active{background:#b94e78;color:white}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.food-card{background:white;border-radius:18px;overflow:hidden;border:1px solid #f2dce5;box-shadow:0 5px 20px #a33d6815}
+.food-card img{width:100%;height:180px;object-fit:cover}
+.food-info{padding:15px}
+.food-info p{font-size:11px;color:#987b89;min-height:38px;margin-top:7px}
+.food-bottom,.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.price{color:#bd4f7b;font-weight:bold}
+.cart-section{padding:50px 6%;background:#f8dfe9}
+.cart-box{max-width:750px;margin:auto;background:#fffafa;padding:25px;border-radius:20px}
+.cart-box h2{text-align:center;margin-bottom:20px}
+.cart-item{border-bottom:1px solid #f3dce5;padding:12px 0;font-size:12px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:0;background:#f5d6e3;padding:7px 12px;border-radius:8px;color:#913d62}
+.total{text-align:right;line-height:2.3;margin-top:20px}
+.about p{max-width:520px;margin:15px auto;color:#896477}
+footer{line-height:2.2}
+footer h2{color:white;font-size:30px}
+@media(max-width:650px){
+header{padding:12px 3%}.logo{font-size:17px}nav{gap:8px}nav a{font-size:10px}
+.hero{grid-template-columns:1fr}.hero-text{padding:28px 22px}
+.hero img{height:240px;min-height:240px}
+.food-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+.food-card img{height:130px}.food-info{padding:10px}
+.food-info h3{font-size:16px}.food-info p{font-size:10px}
+.add{font-size:9px;padding:8px}.price{font-size:12px}
+}
+@media(max-width:350px){.food-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="announcement">🎀 PRETTY FOOD • HAPPY MOOD • LOTS OF LOVE ♡</div>
+
+<header>
+<div class="logo">Crazy Eatss! 🎀</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+</nav>
+<a href="#cart" class="cart-link">🛍️ <span id="navCount">0</span></a>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-text">
+<small>WELCOME TO OUR LITTLE FOOD WORLD ♡</small>
+<h1>Eat pretty.<br><em>Feel happy.</em></h1>
+<p>Life is short, eat something delicious! A little sweetness, a little spice and a whole lot of love.</p>
+<a href="#menu" class="btn">EXPLORE MENU ♡</a>
+</div>
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900" alt="Burger">
+</section>
+
+<div class="marquee">♡ GOOD FOOD IS ALWAYS A GOOD IDEA ♡</div>
+
+<section class="section" id="menu">
+<div class="label">MADE WITH LOVE 🎀</div>
+<h2>Our Yummy Menu</h2>
+<p class="subtitle">Find your favourite little happiness!</p>
+<div class="filters" id="filters"></div>
+<div class="food-grid" id="foodGrid"></div>
+</section>
+
+<section class="cart-section" id="cart">
+<div class="cart-box">
+<h2>Your Little Shopping Bag 🛍️</h2>
+<div id="cartItems">Your bag is waiting for some love! ♡</div>
+<div class="total">
+<h3>Items: <span id="count">0</span></h3>
+<h2>Total: Rs. <span id="total">0</span></h2>
+<button class="clear" onclick="clearCart()">Clear Bag ♡</button>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="label">A LITTLE ABOUT US</div>
+<h2>Made with Love ♡</h2>
+<p>Welcome to Crazy Eatss! Your cute little food destination. From cheesy burgers to dreamy desserts and refreshing drinks, there's something for every craving!</p>
+</section>
+
+<footer>
+<h2>Crazy Eatss! 🎀</h2>
+<p>Pretty food. Happy mood. ♡</p>
+<p>Thank you for visiting our little world!</p>
+<p>© 2026 Crazy Eatss!</p>
+</footer>
+
+<script>
+const foods=[
+["Cheesy Crush","Burgers",250,"Juicy cheesy burger with fresh veggies.","1568901346375-23c9450c58cd"],
+["Chicken Love","Burgers",220,"Crispy chicken with yummy sauce.","1550547660-d9450f859349"],
+["Double Trouble","Burgers",320,"Double patty, double happiness.","1571091718767-18b5b1457add"],
+["Classic Burger","Burgers",200,"Classic burger with fresh lettuce.","1568901346375-23c9450c58cd"],
+["Pizza Paradise","Pizza",450,"Cheesy pizza loaded with toppings.","1513104890138-7c749659a591"],
+["Cheese Burst","Pizza",500,"Extra cheese for cheese lovers.","1571407970349-bc81e7e96d47"],
+["Veggie Pizza","Pizza",350,"Fresh veggies and delicious cheese.","1579751626657-72bc17010498"],
+["Little Pizza","Pizza",180,"Small pizza, big happiness.","1565299624946-b28f40a0ae38"],
+["Golden Fries","Snacks",150,"Crispy golden potato fries.","1573080496219-bb080dd4f877"],
+["Cheese Balls","Snacks",180,"Crunchy cheesy little bites.","1548340748-6d98a0b4b2c3"],
+["Chicken Nuggets","Snacks",220,"Golden crispy chicken bites.","1562967914-608f82629710"],
+["Onion Rings","Snacks",160,"Crunchy onion rings.","1639024471283-03518883512d"],
+["Chocolate Cake","Desserts",250,"Rich chocolate dreamy cake.","1578985545062-69928b1d9587"],
+["Strawberry Cake","Desserts",280,"Sweet strawberry cream cake.","1565958011703-44f9829ba187"],
+["Brownie Bliss","Desserts",180,"Soft chocolate brownie.","1606313564200-e75d5e30476c"],
+["Waffle Love","Desserts",220,"Delicious waffles with toppings.","1562376552-0d160a2f238d"],
+["Strawberry Shake","Drinks",180,"Creamy strawberry milkshake.","1572490122747-3968b75cc699"],
+["Chocolate Shake","Drinks",200,"Rich and creamy chocolate shake.","1577805947697-89e18249d767"],
+["Iced Coffee","Drinks",160,"Chilled coffee for happy days.","1461023058943-07fcbe16d735"],
+["Blue Mojito","Drinks",150,"Refreshing blue fruity drink.","1513558161293-cdaf765edfd4"],
+["Coca Cola","Cold Drinks",80,"Chilled fizzy cola.","1554866585-cd94860890b7"],
+["Orange Fizz","Cold Drinks",80,"Refreshing orange soda.","1621506289937-a8e4df240d0b"],
+["Lemon Soda","Cold Drinks",100,"Fresh fizzy lemon drink.","1513558161293-cdaf765edfd4"],
+["Sprite","Cold Drinks",80,"Cool refreshing lemon-lime soda.","1625772299848-391b6a87d7b3"]
+];
+
+let cart={};
+const categories=["All","Burgers","Pizza","Snacks","Desserts","Drinks","Cold Drinks"];
+
+function showFoods(cat="All"){
+foodGrid.innerHTML="";
+foods.forEach((f,i)=>{
+if(cat!=="All"&&f[1]!==cat)return;
+foodGrid.innerHTML+=`<div class="food-card">
+<img src="https://images.unsplash.com/photo-${f[4]}?w=600&auto=format&fit=crop" alt="${f[0]}" loading="lazy">
+<div class="food-info"><h3>${f[0]} ♡</h3>
+<p>${f[3]}</p><div class="food-bottom">
+<span class="price">Rs. ${f[2]}</span>
+<button class="add" onclick="add(${i})">+ Add to Bag</button>
+</div></div></div>`;
+});
+}
+
+categories.forEach((c,i)=>{
+let b=document.createElement("button");
+b.textContent=i===0?"All ♡":c;
+if(!i)b.className="active";
+b.onclick=()=>{
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");showFoods(c);
+};
+filters.appendChild(b);
+});
+
+function add(i){cart[i]=(cart[i]||0)+1;updateCart()}
+function change(i,n){cart[i]+=n;if(cart[i]<=0)delete cart[i];updateCart()}
+function clearCart(){cart={};updateCart()}
+
+function updateCart(){
+let count=0,total=0;
+cartItems.innerHTML="";
+Object.entries(cart).forEach(([i,q])=>{
+let f=foods[i];count+=q;total+=f[2]*q;
+cartItems.innerHTML+=`<div class="cart-item">
+<span>${f[0]} — Rs. ${f[2]}</span>
+<div class="qty">
+<button onclick="change(${i},-1)">−</button>${q}
+<button onclick="change(${i},1)">+</button>
+</div></div>`;
+});
+if(!count)cartItems.textContent="Your bag is waiting for some love! ♡";
+document.getElementById("count").textContent=count;
+document.getElementById("navCount").textContent=count;
+document.getElementById("total").textContent=total;
+}
+
+showFoods();
+updateCart();
+</script>
+</body>
+</html>
